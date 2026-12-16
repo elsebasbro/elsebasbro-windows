@@ -18,14 +18,26 @@ En [GitHub Releases](https://github.com/elsebasbro/elsebasbro-windows/releases/t
 
 ## Abrir desde PowerShell
 
-Descarga el [iniciador](https://github.com/elsebasbro/elsebasbro-windows/releases/download/v3.0.0/Iniciar-Elsebasbro.ps1) o pega lo siguiente en PowerShell:
+Pega **todo el bloque** en PowerShell. Descarga el `.exe` compatible y abre el menú directamente. No requiere ejecutar un archivo `.ps1`, no cambia la política de ejecución y no selecciona opciones de mantenimiento.
 
 ```powershell
-$ps1 = Join-Path $env:TEMP ('Iniciar-Elsebasbro-' + [guid]::NewGuid().ToString('N') + '.ps1')
-Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/elsebasbro/elsebasbro-windows/releases/download/v3.0.0/Iniciar-Elsebasbro.ps1' -OutFile $ps1 -ErrorAction Stop
-& $ps1
+& {
+    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+    $cpu = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1
+    if ($os.ProductType -ne 1 -or $os.Version -notlike '10.*' -or $cpu.Architecture -notin 0,9) {
+        throw 'Compatible solo con Windows 10/11 para Intel o AMD.'
+    }
+    $win = if ([int]$os.BuildNumber -ge 22000) { '11' } else { '10' }
+    $arch = if ([Environment]::Is64BitOperatingSystem) { 'x64' } else { 'x86' }
+    $name = "Elsebasbro-3.0-Windows$win-$arch.exe"
+    $dir = Join-Path $env:TEMP ('Elsebasbro-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+    $exe = Join-Path $dir $name
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/elsebasbro/elsebasbro-windows/releases/download/v3.0.0/$name" -OutFile $exe -ErrorAction Stop
+    Start-Process -FilePath $exe -WorkingDirectory $dir -ErrorAction Stop
+}
 ```
 
-El iniciador detecta tu Windows, descarga el ejecutable compatible y te pide escribir **S** antes de abrirlo. No aplica ajustes de mantenimiento ni cambia la política de PowerShell. Si el equipo bloquea scripts, usa la descarga manual.
+Si tienes un equipo administrado que bloquea la aplicación, respeta esa restricción y consulta a tu administrador. También puedes usar la descarga manual de arriba.
 
 **Antes de cambiar el sistema:** prueba en un equipo de pruebas, guarda la configuración original y usa permisos de administrador solo cuando corresponda. Conserva las funciones que uses, como Windows Hello, la ubicación o Xbox.
