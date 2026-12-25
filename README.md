@@ -1,43 +1,71 @@
-# Elsebasbro 3.0 para Windows
+# Elsebasbro 4.2 para Windows
 
-Consola de mantenimiento que se ejecuta localmente. Abre un menú: tú eliges qué revisar o cambiar. No necesitas iniciar sesión para descargarla.
-
-## ¿Qué hace?
-
-| Menú | Función |
-| --- | --- |
-| **1 · Servicios de Windows** | Revisa y permite desactivar servicios seleccionados. Xbox y biometría tienen opciones separadas. |
-| **2 · Archivos temporales** | Limpia temporales. Los archivos que borra no pasan por la Papelera. |
-| **3 · Aplicaciones** | Revisa aplicaciones incluidas en el menú, con opciones para Xbox y OneDrive. |
-| **4 · Privacidad y permisos** | Ajusta ciertos permisos y opciones de diagnóstico de Windows. |
-| **V / R / L** | Ver servicios, restaurar servicios y consultar el registro. Restaurar servicios no recupera archivos borrados. |
+Panel de mantenimiento para Windows 10 y 11. Abre **Optimización** para revisar ajustes recomendados o **Personalizado** para elegir cada cambio. Al abrir la aplicación no se aplica ningún ajuste.
 
 ## Descarga manual
 
-En [GitHub Releases](https://github.com/elsebasbro/elsebasbro-windows/releases/tag/v3.0.0) elige el `.exe` de **Windows 10 (32 o 64 bits)** o **Windows 11 (64 bits Intel/AMD)**. Revisa tu versión en **Configuración → Sistema → Acerca de → Tipo de sistema**. No hay versión para ARM ni Windows 7/8.
+| Sistema operativo | Descarga directa |
+| --- | --- |
+| Windows 11 de 64 bits | [Elsebasbro-4.2-Windows11-x64.exe](https://github.com/elsebasbro/elsebasbro-windows/releases/download/v4.2.0/Elsebasbro-4.2-Windows11-x64.exe) |
+| Windows 10 de 64 bits | [Elsebasbro-4.2-Windows10-x64.exe](https://github.com/elsebasbro/elsebasbro-windows/releases/download/v4.2.0/Elsebasbro-4.2-Windows10-x64.exe) |
+| Windows 10 de 32 bits | [Elsebasbro-4.2-Windows10-x86.exe](https://github.com/elsebasbro/elsebasbro-windows/releases/download/v4.2.0/Elsebasbro-4.2-Windows10-x86.exe) |
+
+Comprueba el **tipo de sistema** en **Configuración → Sistema → Acerca de**. Elige según los bits de Windows, incluso si tienes Windows de 32 bits en un procesador de 64 bits. Estas ediciones son para procesadores Intel o AMD. No hay una edición para ARM.
+
+Guarda el EXE en Descargas u otra carpeta fuera de Temp y ábrelo con tu cuenta habitual. El programa pide permisos de administrador para operaciones del equipo que los requieren. En Windows 10, puedes usar **Configuración → Compatibilidad del equipo → Comprobar** para consultar lo que detecta el panel sin modificar nada.
+
+## Qué puedes hacer
+
+| Sección | Funciones |
+| --- | --- |
+| Aplicaciones | Controla la actividad en segundo plano de aplicaciones compatibles o desinstálalas de tu cuenta. |
+| Servicios | Consulta la ficha de cada servicio y cambia su tipo de inicio. No interrumpe los servicios en ejecución. |
+| Arranque | Elige qué programas compatibles se inician al entrar en Windows. |
+| Privacidad | Gestiona permisos, sugerencias y preferencias por categoría. |
+| Efectos | Revisa cuatro efectos sugeridos y quince adicionales, con avisos sobre su impacto. |
+| Limpieza | Borra directamente el contenido de `%TEMP%` y `%SystemRoot%\Temp` sin filtros de fecha o extensión. Omite archivos bloqueados, enlaces y elementos inaccesibles. |
+| Historial | Consulta los resultados y deshaz los ajustes reversibles que no hayan cambiado desde su aplicación. |
+
+Usa **Seleccionar todo** o **Seleccionar grupo** para preparar cambios por lotes. Con el buscador puedes limitar la selección. Los elementos que ya están en el estado elegido se omiten. Revisa los cambios antes de aplicarlos.
+
+**El borrado es permanente.** En Limpieza, marca las carpetas que quieras vaciar, pulsa **Limpiar ahora** y confirma. No se utiliza la Papelera. El historial no recupera archivos ni reinstala aplicaciones. Algunas desinstalaciones pueden borrar datos locales.
 
 ## Abrir desde PowerShell
 
-Pega **todo el bloque** en PowerShell. Descarga el `.exe` compatible y abre el menú directamente. No requiere ejecutar un archivo `.ps1`, no cambia la política de ejecución y no selecciona opciones de mantenimiento.
+Pega el bloque completo en PowerShell. Detecta la versión de Windows, descarga la edición correspondiente en una carpeta propia dentro de `%LOCALAPPDATA%\Elsebasbro\4.2` y abre el panel. Cada ejecución guarda una copia nueva. Puedes volver a abrir el EXE desde la ruta que muestra la consola.
 
 ```powershell
 & {
-    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
-    $cpu = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1
-    if ($os.ProductType -ne 1 -or $os.Version -notlike '10.*' -or $cpu.Architecture -notin 0,9) {
-        throw 'Compatible solo con Windows 10/11 para Intel o AMD.'
+    $ErrorActionPreference = 'Stop'
+    $os = Get-CimInstance -ClassName Win32_OperatingSystem
+    $cpu = Get-CimInstance -ClassName Win32_Processor | Select-Object -First 1
+    $build = [int]$os.BuildNumber
+    $x64 = [Environment]::Is64BitOperatingSystem
+    if ($os.ProductType -ne 1 -or $os.Version -notlike '10.*' -or $null -eq $cpu -or $cpu.Architecture -notin 0,9) {
+        throw 'Se requiere Windows 10 u 11 de escritorio para Intel o AMD.'
     }
-    $win = if ([int]$os.BuildNumber -ge 22000) { '11' } else { '10' }
-    $arch = if ([Environment]::Is64BitOperatingSystem) { 'x64' } else { 'x86' }
-    $name = "Elsebasbro-3.0-Windows$win-$arch.exe"
-    $dir = Join-Path $env:TEMP ('Elsebasbro-' + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+    if ($build -ge 22000 -and $x64) {
+        $name = 'Elsebasbro-4.2-Windows11-x64.exe'
+    } elseif ($build -ge 10240 -and $build -le 19045) {
+        $name = if ($x64) { 'Elsebasbro-4.2-Windows10-x64.exe' } else { 'Elsebasbro-4.2-Windows10-x86.exe' }
+    } else {
+        throw 'No hay una edicion compatible con este sistema.'
+    }
+    $base = 'https://github.com/elsebasbro/elsebasbro-windows/releases/download/v4.2.0'
+    $dir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('Elsebasbro\4.2\' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $dir | Out-Null
     $exe = Join-Path $dir $name
-    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/elsebasbro/elsebasbro-windows/releases/download/v3.0.0/$name" -OutFile $exe -ErrorAction Stop
-    Start-Process -FilePath $exe -WorkingDirectory $dir -ErrorAction Stop
+    Write-Host "Descargando $name desde GitHub..."
+    Invoke-WebRequest -UseBasicParsing -Uri "$base/$name" -OutFile $exe
+    Write-Host "Guardado en $exe"
+    Start-Process -FilePath $exe -WorkingDirectory $dir
 }
 ```
 
-Si tienes un equipo administrado que bloquea la aplicación, respeta esa restricción y consulta a tu administrador. También puedes usar la descarga manual de arriba.
+También puedes descargar el [iniciador opcional de PowerShell](https://github.com/elsebasbro/elsebasbro-windows/releases/download/v4.2.0/Iniciar-Elsebasbro.ps1). Este archivo pide confirmación antes de abrir el panel. Si tu equipo bloquea los scripts, usa la descarga manual.
 
-**Antes de cambiar el sistema:** prueba en un equipo de pruebas, guarda la configuración original y usa permisos de administrador solo cuando corresponda. Conserva las funciones que uses, como Windows Hello, la ubicación o Xbox.
+## Compatibilidad y pruebas
+
+Los ejecutables son portátiles y no tienen firma digital. Se realizaron pruebas de lógica e interfaz en Linux con Mono, incluida emulación x86. La validación completa en equipos Windows sigue pendiente. Guarda tus archivos y revisa cada acción antes de confirmar. Respeta las restricciones de seguridad de tu equipo.
+
+[Versión 4.2](https://github.com/elsebasbro/elsebasbro-windows/releases/tag/v4.2.0) · [Consola anterior 3.0](https://github.com/elsebasbro/elsebasbro-windows/releases/tag/v3.0.0)
