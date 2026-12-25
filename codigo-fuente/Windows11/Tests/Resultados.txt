@@ -1,0 +1,122 @@
+OK Aceptar rutas de temporales locales y de sesión
+OK Rechazar raíces, rutas de red o ajenas
+OK Limitar los nombres al directorio actual
+OK Evitar rutas duplicadas o contenidas
+OK Crear enlace de prueba hacia una carpeta fuera de la selección
+OK Borrar de ambas carpetas archivos recientes, antiguos, ocultos, de diversas extensiones y sin extensión
+OK Retirar únicamente subcarpetas vacías
+OK Conservar ambas carpetas raíz
+OK Omitir un archivo bloqueado sin cerrar el proceso
+OK Continuar ante falta de permisos y enlaces
+OK Borrado inmediato durante el recorrido, sin segunda pasada
+OK Conservar el destino externo de un enlace
+OK Se puede eliminar el archivo al quedar libre
+OK Carpeta vacía sin error
+OK Limpieza directa de 10 000 archivos de prueba en 40 subcarpetas
+OK Seleccionar todos no prepara operaciones por sí solo
+OK Activar omite inicios manuales, automáticos y retrasados
+OK Desactivar ignora servicios deshabilitados
+OK Reactivar conserva el inicio retrasado previo
+OK Se vuelve a comprobar el servicio antes de aplicar
+OK Deshacer una reactivación de servicio
+OK Sin copia, activar el servicio lo deja en Manual
+OK La selección se limita a las coincidencias del filtro
+OK Lote de anuncios aislado
+OK Los lotes de permisos no sobrescriben otras categorías
+OK Activar permite acceso y no invierte el permiso
+OK Deshacer el permiso recupera Deny
+OK Ajustes del Registro con lógica inversa
+OK Cuatro sugeridos originales
+OK 19 efectos seleccionables y advertencias
+OK Once opciones independientes de SystemParametersInfo
+OK Restaurar un efecto visual en el modelo
+OK Segundo plano ignora los paquetes incompatibles, no instalados y ya restringidos
+OK Desinstalar excluye Recall y no duplica los permisos
+OK Cambiar a activar descarta las desinstalaciones pendientes
+OK Restaurar todos los indicadores de segundo plano
+OK Arranque sin valor explícito y desactivación
+OK Los estados 6 y 7 de arranque conservan su formato
+OK Ignorar formatos desconocidos
+OK Arranque por lotes omite protegidos, desconocidos y desactivados
+OK Restaurar inicio global sin crear un valor ajeno
+OK La selección conserva la acción tras pedir permisos
+OK El relanzamiento no acepta operaciones fuera del catálogo
+OK Controles de lote en Aplicaciones a 868
+OK Controles de lote en Arranque a 868
+OK Controles de lote en Privacidad a 868
+OK Controles de lote en Efectos a 868
+OK Controles de lote en Servicios a 868
+OK Dos carpetas y limpieza independiente de los otros cambios a 868
+OK Sin análisis ni pasos de revisión general a 868
+OK Solo carpeta del usuario a 868
+OK Sin ubicación no se habilita el borrado a 868
+OK Solo Temp de Windows a 868
+OK Sin doble ejecución durante el borrado a 868
+OK Controles de lote en Aplicaciones a 1140
+OK Controles de lote en Arranque a 1140
+OK Controles de lote en Privacidad a 1140
+OK Controles de lote en Efectos a 1140
+OK Controles de lote en Servicios a 1140
+OK Dos carpetas y limpieza independiente de los otros cambios a 1140
+OK Sin análisis ni pasos de revisión general a 1140
+OK Solo carpeta del usuario a 1140
+OK Sin ubicación no se habilita el borrado a 1140
+OK Solo Temp de Windows a 1140
+OK Sin doble ejecución durante el borrado a 1140
+OK Identificadores únicos
+OK Un solo ajuste por destino
+OK Valores de catálogo
+OK 10 ajustes únicos, reversibles y sin elevación
+OK Ayuda para los 17 servicios
+OK Búsqueda por descripción, identificador y acentos
+OK Logos de los 14 paquetes incrustados
+OK Lectura de uso y sin lectura disponible
+OK Vista previa de optimización sin escrituras
+OK Se omiten ajustes recomendados ya aplicados
+OK Deshacer la selección recomendada en el modelo
+OK Revisión sin escrituras
+OK Solo el ajuste cambiado
+OK No duplica si ya estaba aplicado
+OK Restauración de valor ausente y descarte del respaldo
+OK Cambio externo tras revisión
+OK Sin permiso para respaldar, no se aplica
+OK Fallo sin modificación no conserva copia
+OK Respaldo disponible tras interrupción
+OK No sobrescribe ajustes posteriores
+OK Recuperación de valor DWORD
+OK Restauración de permiso de texto
+OK Inicio automático retrasado
+OK Evita estado de servicio no admitido
+OK Sin copia de datos · temp
+OK Sin copia de datos · xbox
+OK Sin copia de datos · removeRecall
+OK No restaura un respaldo obsoleto
+OK Dos modos de inicio a 868
+OK Ayuda separada del interruptor a 868
+OK La ayuda no altera la selección a 868
+OK 11 pantallas a 868 px
+OK Se pueden abrir 17 fichas sin marcar cambios a 868
+OK Las 17 fichas respetan el pie de ventana a 868
+OK Interacciones bloqueadas durante la revisión a 868
+OK Dos modos de inicio a 1140
+OK Inicio completo sin desplazamiento a 1140
+OK Ayuda separada del interruptor a 1140
+OK La ayuda no altera la selección a 1140
+OK 11 pantallas a 1140 px
+OK Se pueden abrir 17 fichas sin marcar cambios a 1140
+OK Las 17 fichas respetan el pie de ventana a 1140
+OK Interacciones bloqueadas durante la revisión a 1140
+OK Dos modos de inicio a 1400
+OK Ayuda separada del interruptor a 1400
+OK La ayuda no altera la selección a 1400
+OK 11 pantallas a 1400 px
+OK Se pueden abrir 17 fichas sin marcar cambios a 1400
+OK Las 17 fichas respetan el pie de ventana a 1400
+OK Interacciones bloqueadas durante la revisión a 1400
+115 pruebas superadas.
+OK permiso de segundo plano y aprobación de arranque guardados en el entorno aislado
+OK dos registros escritos para dos modificaciones
+OK estados de arranque y segundo plano comprobados en otro proceso
+OK lectura y restauración desde otro proceso
+OK restauración de indicadores ausentes y archivo de prueba intacto
+OK valor ausente, permiso restaurado, vecino intacto y respaldos consumidos
